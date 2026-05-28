@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
+<dialog id="dlvrsautopass-dialog"
+        title="DLVRS AutoPass"
+        xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+        buttons="accept,cancel"
+        buttonlabelaccept="Start Update"
+        ondialogaccept="return DLVRSAutoPass.onAccept();"
+        width="450"
+        height="400">
+  <script type="application/javascript" src="chrome://dlvrsautopass/content/main.js"/>
+
+  <vbox flex="1">
+    <tabbox id="mainTabs" flex="1">
+      <tabs>
+        <tab label="AutoPass (Batch Checks)"/>
+        <tab label="Add Category AutoResult"/>
+        <tab label="New Schedule"/>
+        <tab label="Add Category Schedule"/>
+      </tabs>
+      <tabpanels flex="1">
+        <!-- Tab 1: Standard AutoPass -->
+        <tabpanel orient="vertical">
+          <checkbox id="selectAllTabs" label="Apply to all open tabs" checked="true"/>
+          <label value="Paste Applicant IDs (one per line):" style="margin-top: 5px;"/>
+          <textbox id="applicant-ids" multiline="true" flex="1"/>
+        </tabpanel>
+        
+        <!-- Tab 2: Add Category AutoResult -->
+        <tabpanel orient="vertical">
+          <description style="margin-bottom: 10px;">
+            This will open a new tab for each ID, search for the applicant, and tick the result checkbox.
+          </description>
+          
+          <label value="Paste Applicant IDs (one per line - Max 20):"/>
+          <textbox id="applicant-ids-add-cat" multiline="true" flex="1"/>
+          
+          <hbox align="center" style="margin-top: 10px;">
+            <label value="Result Type: "/>
+            <menulist id="result-type">
+              <menupopup>
+                <menuitem label="PASS" value="PASS" selected="true"/>
+                <menuitem label="FAIL" value="FAIL"/>
+                <menuitem label="ABSENT" value="ABSENT"/>
+              </menupopup>
+            </menulist>
+          </hbox>
+          
+          <spacer flex="1"/>
+          <label value="Note: It will use the current page URL to open new tabs." style="font-size: smaller; color: gray;"/>
+        </tabpanel>
+
+        <!-- Tab 3: New Schedule -->
+        <tabpanel orient="vertical">
+          <description style="margin-bottom: 10px;">
+            Paste up to 20 IDs. The add-on will open tabs and paste IDs for you. You will search manually.
+          </description>
+          <label value="Paste Applicant IDs (one per line - Max 20):"/>
+          <textbox id="applicant-ids-new-sch" multiline="true" flex="1"/>
+        </tabpanel>
+
+        <!-- Tab 4: Add Category Schedule -->
+        <tabpanel orient="vertical">
+          <description style="margin-bottom: 10px;">
+            Batch processing for Add Category. Opens up to 20 tabs and searches IDs automatically (Enter key).
+          </description>
+          <label value="Paste Applicant IDs (one per line - Max 20):"/>
+          <textbox id="applicant-ids-add-cat-sch" multiline="true" flex="1"/>
+        </tabpanel>
+      </tabpanels>
+    </tabbox>
+  </vbox>
+</dialog>
